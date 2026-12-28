@@ -116,8 +116,8 @@ plugins:
         GitHub: https://github.com/cramfull
 layout:
   byPageType:
-    # 상단 바의 그래프 버튼은 폴더·태그 화면에서도 표시
+    # 상단 바 버튼과 그래프는 폴더·태그 화면에서도 표시
     folder:
-      exclude: [reader-mode, backlinks]
+      exclude: [backlinks]
     tag:
-      exclude: [reader-mode, backlinks]
+      exclude: [backlinks]

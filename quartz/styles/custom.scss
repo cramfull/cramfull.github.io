@@ -219,11 +219,6 @@ hr {
   }
 }
 
-/* 폴더·태그 화면은 기존처럼 오른쪽 그래프 상자를 두지 않음 */
-#quartz-body:has(.page-listing) .sidebar.right .graph {
-  display: none;
-}
-
 .global-graph-outer > .global-graph-container,
 .search .search-space > * {
   border: $dash-strong !important;
