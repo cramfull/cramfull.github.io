@@ -206,6 +206,19 @@ hr {
   }
 }
 
+/* 읽기 모드 버튼: 사이드바는 그대로 두고 오른쪽 그래프 상자만 숨김 */
+:root[reader-mode="on"] {
+  .sidebar.left,
+  .sidebar.right {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .sidebar.right .graph {
+    display: none;
+  }
+}
+
 /* 폴더·태그 화면은 기존처럼 오른쪽 그래프 상자를 두지 않음 */
 #quartz-body:has(.page-listing) .sidebar.right .graph {
   display: none;

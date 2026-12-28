@@ -76,11 +76,21 @@ plugins:
       theme:
         light: vitesse-light
         dark: vesper
-  # 기본값은 tags 폴더를 숨기므로, 모두 보이게 함
+  # 왼쪽 사이드바: 탐색기(글 폴더)와 Tags(태그)를 나란히 둠
   - source: "@quartz-community/explorer"
+    layout:
+      position: left
+      priority: 50
+  - source: "@quartz-community/explorer"
+    enabled: true
     options:
+      title: Tags
+      rootFolder: tags
       filterFn: "(node) => true"
-      mapFn: "(node) => { if (node.slugSegment === 'tags') node.displayName = 'Tags' }"
+    layout:
+      position: left
+      priority: 55
+      display: desktop-only
   # 글 상단: 속성 상자 대신 태그만 표시
   - source: "@quartz-community/note-properties"
     options:
