@@ -9,3 +9,24 @@ body.theme-dark {
   --color-purple: rgb(122, 162, 247) !important;
   --color-purple-rgb: 122, 162, 247 !important;
 }
+
+// 글씨는 모두 흰색. 코드 블록 안의 문법 색상만 유지
+body,
+body :not(pre, pre *) {
+  color: #fff !important;
+}
+
+body {
+  --dark: #fff !important; // 그래프의 글 이름
+}
+
+// 색 대신 밑줄로 본문 링크를 구분
+article a:not(.tag-link) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+input::placeholder {
+  color: #fff !important;
+  opacity: 0.6;
+}
