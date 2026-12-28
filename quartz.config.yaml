@@ -7,3 +7,39 @@ configuration:
   contentIndex:
     enableSiteMap: false
     enableRSS: false
+plugins:
+  # 테마: 다크 모드 고정
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: Tokyo Night
+      mode: dark
+      version: 1.1.8
+  # 기본값은 tags 폴더를 숨기므로, 모두 보이게 함
+  - source: "@quartz-community/explorer"
+    options:
+      filterFn: "(node) => true"
+      mapFn: "(node) => { if (node.slugSegment === 'tags') node.displayName = 'Tags' }"
+  # 글 상단: 속성 상자 대신 태그만 표시
+  - source: "@quartz-community/note-properties"
+    options:
+      hidePropertiesView: true
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  # 첫 화면에만 최근 글 표시
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: 최근 글
+      limit: 5
+      hideTagPages: true
+      hideFolderPages: true
+    layout:
+      position: afterBody
+      priority: 50
+      condition: is-index
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        Discord Community: null
+        GitHub: https://github.com/cramfull
