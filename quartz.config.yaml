@@ -1,0 +1,9 @@
+extends: default
+configuration:
+  pageTitle: cramfull notes
+  locale: ko-KR
+  baseUrl: cramfull.github.io
+  analytics: null
+  contentIndex:
+    enableSiteMap: false
+    enableRSS: false

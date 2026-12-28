@@ -1,0 +1,11 @@
+# 비공개 글: GitHub에 올리지 않음
+private/
+
+# 로컬 설계 문서
+/docs/
+
+# Obsidian 개인 설정
+.obsidian/
+.trash/
+
+.DS_Store
