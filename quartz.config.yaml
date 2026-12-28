@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: cramfull notes
+  pageTitle: cramfull
   locale: ko-KR
   baseUrl: cramfull.github.io
   analytics: null
