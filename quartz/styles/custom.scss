@@ -394,3 +394,25 @@ footer {
   opacity: 1;
   color: var(--gray);
 }
+
+/* Markdown 복사 버튼 (quartz/static/copy-markdown.js) */
+.copy-markdown {
+  display: block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.3rem 0.7rem;
+  font: 700 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--dark);
+  background: none;
+  border: $dash-strong;
+  border-radius: 0;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--highlight);
+  }
+}
+
+.footer-message {
+  display: none;
+}
