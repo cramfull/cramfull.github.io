@@ -116,6 +116,15 @@ plugins:
         GitHub: https://github.com/cramfull
       # 글 제목 아래 "Markdown 복사" 버튼
       message: '<script src="/static/copy-markdown.js" defer></script>'
+  # 상단 바 맨 오른쪽 GitHub 버튼 (custom.scss에서 아이콘으로 표시)
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/cramfull
+    layout:
+      position: header
+      priority: 50
 layout:
   byPageType:
     # 상단 바 버튼과 그래프는 폴더·태그 화면에서도 표시
