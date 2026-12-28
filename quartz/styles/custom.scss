@@ -1,32 +1,388 @@
 @use "./variables.scss" as *;
 
-// Tokyo Night의 보라색을 같은 테마의 파란색으로 바꿈
-:root,
-body,
-body.theme-dark {
-  --magenta_x: 122, 162, 247 !important;
-  --magenta: rgb(122, 162, 247) !important;
-  --color-purple: rgb(122, 162, 247) !important;
-  --color-purple-rgb: 122, 162, 247 !important;
+/* ---------- 글꼴: Sarasa Mono K (SIL OFL 1.1, quartz/static/fonts) ---------- */
+@each $weight, $name in (400: "Regular", 700: "Bold") {
+  @font-face {
+    font-family: "Sarasa Mono K";
+    src: url("static/fonts/SarasaMonoK-#{$name}-latin.woff2") format("woff2");
+    font-weight: $weight;
+    font-display: swap;
+    unicode-range: U+20-7E, U+A0-17F, U+2000-206F, U+20A0-214F, U+2190-23FF, U+2500-27BF;
+  }
+
+  @font-face {
+    font-family: "Sarasa Mono K";
+    src: url("static/fonts/SarasaMonoK-#{$name}-ko.woff2") format("woff2");
+    font-weight: $weight;
+    font-display: swap;
+    unicode-range: U+3000-303F, U+3131-318E, U+AC00-D7A3, U+FF01-FF5E;
+  }
+
+  // 드물게 쓰는 한글. 위 파일에 글자가 없을 때만 내려받음
+  @font-face {
+    font-family: "Sarasa Mono K Ext";
+    src: url("static/fonts/SarasaMonoK-#{$name}-ko-ext.woff2") format("woff2");
+    font-weight: $weight;
+    font-display: swap;
+    unicode-range: U+AC00-D7A3;
+  }
 }
 
-// 글씨는 모두 흰색. 코드 블록 안의 문법 색상만 유지
-body,
-body :not(pre, pre *) {
-  color: #fff !important;
+:root {
+  --mono: "Sarasa Mono K", "Sarasa Mono K Ext", ui-monospace, Menlo, monospace;
+  --titleFont: var(--mono) !important;
+  --headerFont: var(--mono) !important;
+  --bodyFont: var(--mono) !important;
+  --codeFont: var(--mono) !important;
 }
+
+/* ---------- 공통 ---------- */
+$bar: 4rem;
+$dash: 1px dashed var(--lightgray);
+$dash-strong: 1px dashed var(--dark);
 
 body {
-  --dark: #fff !important; // 그래프의 글 이름
+  font-size: 16px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
 }
 
-// 색 대신 밑줄로 본문 링크를 구분
-article a:not(.tag-link) {
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+p, li {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+hr {
+  height: 0;
+  background: none;
+  border: 0;
+  border-top: $dash;
+}
+
+/* ---------- 상단 바 ---------- */
+.page > #quartz-body .page-header > header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  box-sizing: border-box;
+  height: $bar;
+  margin: 0;
+  padding: 0 max(2rem, calc((100vw - 1500px) / 2 + 2rem));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--light);
+  border-bottom: $dash-strong;
+
+  @media all and ($mobile) {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+
+  .page-title {
+    margin: 0 auto 0 0;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .search {
+    flex: 0 1 18rem;
+    min-width: 0;
+  }
+
+  .search > .search-button {
+    width: 100%;
+    height: 2rem;
+    padding: 0 0.25rem;
+    background: none;
+    border: 0;
+    border-bottom: $dash-strong;
+    border-radius: 0;
+
+    p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+  }
+
+  // 아이콘 버튼 세 개를 같은 모양으로
+  .darkmode,
+  .readermode,
+  .graph .global-graph-icon {
+    position: static;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 2.25rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+    color: var(--dark);
+    background: none;
+    border: $dash-strong;
+    border-radius: 0;
+
+    &:hover {
+      background: var(--highlight);
+    }
+
+    svg {
+      position: static;
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+      fill: var(--dark);
+    }
+  }
+
+  // 그래프는 버튼과 전체 화면 창만 사용
+  .graph {
+    flex: 0 0 auto;
+
+    > h3,
+    .graph-container {
+      display: none;
+    }
+
+    > .graph-outer {
+      height: auto;
+      margin: 0;
+      border: 0;
+      overflow: visible;
+    }
+  }
+}
+
+/* 상단 바 높이만큼 본문과 사이드바의 위 여백 조정 */
+.page > #quartz-body {
+  .page-header {
+    margin-top: calc(#{$bar} + 2rem);
+
+    @media all and ($mobile) {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .sidebar {
+    padding-top: calc(#{$bar} + 2rem);
+  }
+
+  .sidebar.right {
+    @media all and not ($desktop) {
+      padding-top: 0;
+    }
+  }
+
+  .sidebar.left {
+    @media all and ($mobile) {
+      padding-top: calc(#{$bar} + 0.5rem);
+    }
+  }
+}
+
+:is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: calc(#{$bar} + 1rem);
+}
+
+/* 오른쪽 그래프 상자: 큰 그래프는 상단 버튼이 담당 */
+.sidebar.right .graph {
+  > .graph-outer {
+    border: $dash;
+    border-radius: 0;
+  }
+
+  .global-graph-icon,
+  > .global-graph-outer {
+    display: none !important;
+  }
+}
+
+/* 폴더·태그 화면은 기존처럼 오른쪽 그래프 상자를 두지 않음 */
+#quartz-body:has(.page-listing) .sidebar.right .graph {
+  display: none;
+}
+
+.global-graph-outer > .global-graph-container,
+.search .search-space > * {
+  border: $dash-strong !important;
+  border-radius: 0 !important;
+}
+
+.search .search-space :is(input, .search-layout, .search-layout > *, .result-card) {
+  border-radius: 0 !important;
+}
+
+.search .search-space .result-card {
+  border: 0 !important;
+  border-bottom: $dash !important;
+}
+
+.search .search-space input {
+  border: $dash-strong !important;
+}
+
+/* ---------- 사이드바 ---------- */
+.sidebar h2,
+.sidebar h3 {
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+}
+
+.sidebar.right .toc-content,
+.sidebar.right .backlinks > ul {
+  border-left: $dash-strong;
+  padding-left: 1rem;
+}
+
+// 모바일 메뉴: 상단 바와 메뉴 버튼 아래에서 시작
+.explorer .explorer-content {
+  @media all and ($mobile) {
+    padding-top: calc(#{$bar} + 3.5rem) !important;
+  }
+}
+
+.explorer .folder-outer > ul {
+  border-left: $dash !important;
+}
+
+.explorer-content,
+.toc-content {
+  font-size: 0.86rem;
+}
+
+/* ---------- 본문 ---------- */
+.article-title {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.content-meta,
+.breadcrumb-container,
+.recent-notes .meta,
+.page-listing .meta {
+  font-size: 0.8rem;
+  color: var(--gray);
+  opacity: 1;
+}
+
+article {
+  h1 {
+    font-size: 1.45rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--dark);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: $dash;
+  }
+
+  h3 {
+    font-size: 1.08rem;
+  }
+
+  blockquote:not(.callout) {
+    margin-left: 0;
+    padding: 0.4rem 0 0.4rem 1.3rem;
+    border-left: 2px solid var(--dark);
+    color: var(--gray);
+
+    p {
+      color: inherit;
+    }
+  }
+
+  table th,
+  table td {
+    border: $dash !important;
+    padding: 0.5rem 0.75rem;
+  }
+
+  img {
+    border-radius: 0;
+  }
+}
+
+/* 링크: 색 대신 밑줄 */
+a.internal,
+a.external {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+
+article a:not(.tag-link, .anchor, [role="anchor"]) {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
-input::placeholder {
-  color: #fff !important;
-  opacity: 0.6;
+/* 태그: 반전 상자 */
+a.internal.tag-link {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--light);
+  background: var(--dark);
+
+  &:hover {
+    color: var(--light);
+    text-decoration: underline;
+  }
+}
+
+/* 코드 */
+:not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 0;
+  background: var(--highlight);
+}
+
+figure[data-rehype-pretty-code-figure] pre,
+pre {
+  border: $dash;
+  border-radius: 0;
+  background: var(--light);
+}
+
+/* 강조 상자: 색 구분 없이 점선 */
+.callout {
+  --color: var(--dark) !important;
+  --border: var(--dark) !important;
+  --bg: transparent !important;
+  border: $dash-strong;
+  border-radius: 0;
+}
+
+/* 최근 글, 폴더·태그 목록 */
+.recent-notes > ul.recent-ul > li,
+.page-listing li.section-li {
+  margin: 0;
+  padding: 0.9rem 0;
+  border-bottom: $dash;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.8rem;
+  opacity: 1;
+  color: var(--gray);
 }

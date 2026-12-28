@@ -7,14 +7,75 @@ configuration:
   contentIndex:
     enableSiteMap: false
     enableRSS: false
+  theme:
+    fontOrigin: local # quartz/static/fonts, quartz/styles/fonts.scss 참고
+    cdnCaching: false
+    typography:
+      header: Sarasa Mono K
+      body: Sarasa Mono K
+      code: Sarasa Mono K
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#c0c0c0"
+        gray: "#6b6b6b"
+        darkgray: "#161616"
+        dark: "#161616"
+        secondary: "#161616"
+        tertiary: "#6b6b6b"
+        highlight: rgba(22, 22, 22, 0.07)
+        textHighlight: rgba(22, 22, 22, 0.16)
+      darkMode:
+        light: "#161616"
+        lightgray: "#595959"
+        gray: "#9a9a9a"
+        darkgray: "#f4f4f4"
+        dark: "#f4f4f4"
+        secondary: "#f4f4f4"
+        tertiary: "#9a9a9a"
+        highlight: rgba(244, 244, 244, 0.1)
+        textHighlight: rgba(244, 244, 244, 0.22)
 plugins:
-  # 테마: 다크 모드 고정
-  - source: "@quartz-themes/core"
+  # 상단 바: 제목, 검색, 다크 모드, 읽기 모드, 전체 그래프 버튼
+  - source: "@quartz-community/page-title"
+    layout:
+      position: header
+      priority: 10
+  - source: "@quartz-community/search"
+    layout:
+      position: header
+      priority: 20
+      group: null
+      groupOptions: null
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: header
+      priority: 30
+      group: null
+  - source: "@quartz-community/reader-mode"
+    layout:
+      position: header
+      priority: 35
+      group: null
+  # 첫 번째는 오른쪽 그래프 상자, 두 번째는 상단 바의 버튼 (custom.scss에서 버튼만 표시)
+  - source: "@quartz-community/graph"
+    layout:
+      position: right
+      priority: 10
+  - source: "@quartz-community/graph"
     enabled: true
+    layout:
+      position: header
+      priority: 40
+  # 링크 공유용 미리보기 이미지는 이 글꼴로 만들 수 없어 끔
+  - source: "@quartz-community/og-image"
+    enabled: false
+  # 코드 색상: 보라색이 없는 테마
+  - source: "@quartz-community/syntax-highlighting"
     options:
-      theme: Tokyo Night
-      mode: dark
-      version: 1.1.8
+      theme:
+        light: vitesse-light
+        dark: vesper
   # 기본값은 tags 폴더를 숨기므로, 모두 보이게 함
   - source: "@quartz-community/explorer"
     options:
@@ -43,3 +104,10 @@ plugins:
       links:
         Discord Community: null
         GitHub: https://github.com/cramfull
+layout:
+  byPageType:
+    # 상단 바의 그래프 버튼은 폴더·태그 화면에서도 표시
+    folder:
+      exclude: [reader-mode, backlinks]
+    tag:
+      exclude: [reader-mode, backlinks]
