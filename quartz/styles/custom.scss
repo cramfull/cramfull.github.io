@@ -1,0 +1,11 @@
+@use "./variables.scss" as *;
+
+// Tokyo Night의 보라색을 같은 테마의 파란색으로 바꿈
+:root,
+body,
+body.theme-dark {
+  --magenta_x: 122, 162, 247 !important;
+  --magenta: rgb(122, 162, 247) !important;
+  --color-purple: rgb(122, 162, 247) !important;
+  --color-purple-rgb: 122, 162, 247 !important;
+}
